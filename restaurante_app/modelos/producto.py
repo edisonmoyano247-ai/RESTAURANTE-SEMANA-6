@@ -1,49 +1,61 @@
 class Producto:
-    """Representa un producto general del sistema de restaurante.
-
-    Esta clase actúa como clase padre para demostrar el concepto
-    de herencia en Programación Orientada a Objetos.
-    """
-
-    def __init__(self, nombre, precio):
-        """Inicializa un nuevo producto.
-
-        Args:
-            nombre (str): Nombre del producto.
-            precio (float): Precio de venta del producto.
-        """
-        self.nombre = nombre
-        # Inicializamos el atributo privado vacío
-        self.__precio = 0.0
-        # Usamos el método de validación para asegurar que el precio inicial sea correcto
-        self.cambiar_precio(precio)
-
-    def obtener_precio(self):
-        """Devuelve el precio del producto.
-
-        Returns:
-            float: Precio del producto.
-        """
-        return self.__precio
-
-    def cambiar_precio(self, nuevo_precio):
-        """Actualiza el precio del producto.
-
-        Valida que el precio no sea negativo ni igual a cero al momento de modificarlo.
-
-        Args:
-            nuevo_precio (float): Nuevo precio asignado.
-        """
-        if nuevo_precio > 0:
-            self.__precio = nuevo_precio
-        else:
-            print("\nError: El precio debe ser un número mayor a cero.")
-
-    def mostrar_informacion(self):
-        """Muestra la información del producto.
+  
+    def __init__(self, nombre: str, categoria: str, precio: int, disponible: bool = True):
         
-        Este método será sobrescrito por las clases hijas para demostrar polimorfismo.
-        """
-        print("\n=== PRODUCTO ===")
-        print(f"Producto : {self.nombre}")
-        print(f"Precio   : ${self.__precio:.2f}")
+        self.nombre = nombre
+        self.categoria = categoria
+        self.precio = precio
+        self.disponible = disponible
+     
+
+    @property
+    def nombre(self) -> str:
+        return self._nombre
+    
+    @nombre.setter
+    def nombre(self, nuevo_nombre: str):
+        if not nuevo_nombre.strip():
+            raise ValueError("El título no puede estar vacío.")
+
+        self._nombre = nuevo_nombre
+
+
+    @property
+    def categoria(self) -> str:
+        return self._categoria
+        
+    @nombre.setter
+    def categoria(self, nuevo_categoria: str):
+        if not nuevo_categoria.strip():
+            raise ValueError("El título no puede estar vacío.")
+
+        self._categoria = nuevo_categoria
+
+    @property
+    def precio(self) -> int:
+            return self._precio
+        
+    @nombre.setter
+    def precio(self, nuevo_precio: int):
+        if not nuevo_precio.strip():
+                raise ValueError("El título no puede estar vacío.")
+
+        self._precio = nuevo_precio
+
+    @property
+    def disponible(self) -> bool:
+        return self._disponible
+
+    @disponible.setter
+    def disponible(self, estado: bool):
+        self._disponible = estado
+
+    def mostrar_informacion(self) -> str:
+        estado = "Disponible" if self.disponible else "Prestado"
+
+        return (
+            f"Nombre: {self._nombre} | "
+            f"Categoria: {self.categoria} | "
+            f"Precio: {self.precio} | "
+            f"Estado: {estado}"
+        )

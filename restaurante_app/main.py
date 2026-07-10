@@ -1,5 +1,5 @@
-from restaurante_app.modelos.platillo import Platillo
-from restaurante_app.modelos.bebida import Bebida
+from restaurante_app.modelos.producto import Producto
+from restaurante_app.modelos.cliente import Cliente
 from restaurante_app.servicios.restaurante import Restaurante
 
 
@@ -11,66 +11,109 @@ def mostrar_menu():
     print("\n========================================")
     print("      SISTEMA DE GESTIÓN DE RESTAURANTE")
     print("========================================")
-    print("1. Registrar platillo")
-    print("2. Registrar bebida")
-    print("3. Mostrar productos en el menú")
-    print("4. Salir")
+    print("1. Registrar producto")
+    print("2. Listar productos")
+    print("3. Buscar producto")
+    print("________________________________________")
+    print("4. Registrar cliente")
+    print("5. Listar clientes")
+    print("6. Buscar cliente")
     print("========================================")
+    print("7. Salir")
+
+def registrar_producto(restaurante):
+    
+    print("\n--- Registrar producto ---")
+
+    nombre = input("Nombre: ")
+    categoria = input("Categoria: ")
+    precio = input("Precio: ")
+
+    producto = Producto(nombre, categoria, precio)
+
+    restaurante.agregar_producto(producto)
+
+    print("\nproducto registrado correctamente.")
 
 
-def registrar_platillo(restaurante):
-    """
-    Solicita los datos de un platillo y lo registra.
-    """
+def listar_productos(restaurante):
+    
+    print("\n--- Lista de productos ---")
 
-    print("\n=== REGISTRAR PLATILLO ===")
+    productos = restaurante.listar_productos()
 
-    nombre = input("Nombre del platillo: ")
-    tipo = input("Tipo (Entrada / Fuerte / Postre): ")
+    if productos:
 
-    try:
-        precio = float(input("Precio: "))
+        for producto in productos:
+            print(producto.mostrar_informacion())
 
-        platillo = Platillo(
-            nombre,
-            precio,
-            tipo
-        )
-
-        restaurante.registrar_platillo(platillo)
-
-    except ValueError:
-        print("\nError: El precio debe ser un número válido.")
+    else:
+        print("No existen libros registrados.")
 
 
-def registrar_bebida(restaurante):
-    """
-    Solicita los datos de un bebida y la registra.
-    """
+def buscar_producto(restaurante):
+    
+    print("\n--- Buscar producto ---")
 
-    print("\n=== REGISTRAR BEBIDA ===")
+    nombre = input("Ingrese el nombre del producto: ")
 
-    nombre = input("Nombre de la bebida: ")
-    tamano = input("Tamaño (Pequeño / Mediano / Grande): ")
+    producto = restaurante.buscar_producto(nombre)
 
-    try:
-        precio = float(input("Precio: "))
+    if producto:
+        print("\nProducto encontrado:")
+        print(producto.mostrar_informacion())
+    else:
+        print("\nNo se encontró el producto.")
 
-        bebida = Bebida(
-            nombre,
-            precio,
-            tamano,
-        )
 
-        restaurante.registrar_bebida(bebida)
+def registrar_cliente(restaurante):
+    
+    print("\n--- Registrar cliente ---")
 
-    except ValueError:
-        print("\nError: El precio debe ser un número válido.")
+    nombre = input("Nombre: ")
+    correo = input("Correo electrónico: ")
+    identificador = int(input("Identificador del cliente: "))
+
+    cliente = Cliente(nombre, correo, identificador)
+
+    restaurante.agregar_cliente(cliente)
+
+    print("\nCliente registrado correctamente.")
+
+
+def listar_clientes(restaurante):
+  
+    print("\n--- Lista de clientess ---")
+
+    clientes = restaurante.listar_clientes()
+
+    if clientes:
+
+        for cliente in clientes:
+            print(cliente.mostrar_informacion())
+
+    else:
+        print("No existen clientes registrados.")
+
+
+def buscar_cliente(restaurante):
+
+    print("\n--- Buscar cliente ---")
+
+    identificador = int(input("Ingrese el Identificador del cliente: "))
+
+    clienet = restaurante.buscar_cliente(identificador)
+
+    if Cliente:
+        print("\nCliente encontrado:")
+        print(Cliente.mostrar_informacion())
+    else:
+        print("\nNo se encontró el cliente.")
 
 
 def main():
     """
-    Punto de entrada del sistema.
+    Ejecuta el sistema Restaurante.
     """
 
     restaurante = Restaurante()
@@ -79,27 +122,31 @@ def main():
 
         mostrar_menu()
 
-        opcion = input("Seleccione una opción: ")
+        opcion = input("\nSeleccione una opción: ")
 
         if opcion == "1":
-
-            registrar_platillo(restaurante)
+            registrar_producto(restaurante)
 
         elif opcion == "2":
-
-            registrar_bebida(restaurante)
+            listar_productos(restaurante)
 
         elif opcion == "3":
-
-            restaurante.mostrar_productos()
+            buscar_producto(restaurante)
 
         elif opcion == "4":
+            registrar_cliente(restaurante)
 
-            print("\nGracias por utilizar el sistema.")
+        elif opcion == "5":
+            listar_clientes(restaurante)
+
+        elif opcion == "6":
+            buscar_cliente(restaurante)
+
+        elif opcion == "7":
+            print("\nGracias por utilizar el sistema Restaurante.")
             break
 
         else:
-
             print("\nOpción no válida. Intente nuevamente.")
 
 
